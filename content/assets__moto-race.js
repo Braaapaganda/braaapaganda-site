@@ -5,13 +5,13 @@
   const tower = art.querySelector('[data-sx-tower]');
   const roundLabel = art.querySelector('[data-sx-round-label]');
   const red = art.querySelector('.sx-rider-red');
-  const ink = art.querySelector('.sx-rider-ink');
+  const black = art.querySelector('.sx-rider-black');
   const terrain = art.querySelector('[data-sx-terrain]');
   const fill = art.querySelector('[data-sx-fill]');
   const markers = art.querySelector('[data-sx-markers]');
   const roost = art.querySelector('[data-sx-roost]');
   const button = art.querySelector('[data-sx-toggle]');
-  if (!red || !ink || !terrain || !fill || !markers || !roost || !button) return;
+  if (!red || !black || !terrain || !fill || !markers || !roost || !button) return;
   const icon = button.querySelector('span');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'braaapaganda-bike-motion';
@@ -47,19 +47,19 @@
   // Entries are [takeoff x, landing x, height of the arc above its endpoint chord].
   const rhythms = [
     {features:[[18,72,34],[116,74,38],[217,85,46],[314,31,12],[351,32,12]],
-     red:[[44,273,64]], ink:[[44,168,53],[243,284,21]]},
+     red:[[44,273,64]], black:[[44,168,53],[243,284,21]]},
     {features:[[22,78,33],[117,75,36],[216,81,40],[319,61,27]],
-     red:[[49,171,52],[244,364,47]], ink:[[49,271,60]]},
+     red:[[49,171,52],[244,364,47]], black:[[49,271,60]]},
     {features:[[11,75,35],[112,78,36],[214,80,43],[306,32,12],[343,36,13]],
-     red:[[39,269,66]], ink:[[39,168,51],[239,277,20]]},
+     red:[[39,269,66]], black:[[39,168,51],[239,277,20]]},
     {features:[[20,74,37],[115,77,38],[218,75,43],[315,64,28]],
-     red:[[45,274,64]], ink:[[45,168,54],[241,362,50]]},
+     red:[[45,274,64]], black:[[45,168,54],[241,362,50]]},
     {features:[[13,79,37],[115,76,34],[213,84,42],[313,31,12],[348,32,13]],
-     red:[[40,169,53],[238,280,20]], ink:[[40,273,64]]},
+     red:[[40,169,53],[238,280,20]], black:[[40,273,64]]},
     {features:[[14,74,30],[108,86,37],[214,75,36],[300,14,12],[316,14,12],[332,14,12],[348,14,12],[364,14,12],[380,14,12]],
-     red:[[38,166,49],[234,273,22]], ink:[[38,265,64]]},
+     red:[[38,166,49],[234,273,22]], black:[[38,265,64]]},
     {features:[[25,85,31],[124,96,41],[237,114,49],[362,31,11]],
-     red:[[53,190,54],[269,329,28]], ink:[[53,314,66]]}
+     red:[[53,190,54],[269,329,28]], black:[[53,314,66]]}
   ];
   const spacing = 1.18;
   const roundWidth = () => round.width*spacing;
@@ -129,26 +129,26 @@
     return crests>=3?'TRIPLE':crests===2?'DOUBLE':'';
   }
   let leader = '', cue = '', cueEnd = 0, previousJump = '';
-  function showTiming(redX,inkX) {
+  function showTiming(redX,blackX) {
     if (!tower) return;
     // Distance is monotonic, so cue duration follows play/pause without adding timers.
-    const gap=redX-inkX;
-    const redLine=jumpType(distance+redX,'red'), inkLine=jumpType(distance+inkX,'ink');
-    const event=redLine&&inkLine?`${redLine} / ${inkLine}`:redLine?`RED ${redLine}`:inkLine?`INK ${inkLine}`:'';
+    const gap=redX-blackX;
+    const redLine=jumpType(distance+redX,'red'), blackLine=jumpType(distance+blackX,'black');
+    const event=redLine&&blackLine?`${redLine} / ${blackLine}`:redLine?`RED ${redLine}`:blackLine?`BLACK ${blackLine}`:'';
     if (event&&event!==previousJump&&distance>cueEnd) {
       cue=event;
       cueEnd=distance+126;
     }
     previousJump=event;
     if (Math.abs(gap)>7) {
-      const next=gap>0?'RED':'INK';
+      const next=gap>0?'RED':'BLACK';
       if (leader&&leader!==next) {
         cue='PASS FOR THE LEAD';
         cueEnd=distance+150;
       }
       leader=next;
     }
-    const caption=distance<cueEnd?cue:leader==='INK'?'1 INK · 2 RED':'1 RED · 2 INK';
+    const caption=distance<cueEnd?cue:leader==='BLACK'?'1 BLACK · 2 RED':'1 RED · 2 BLACK';
     if (tower.textContent!==caption) tower.textContent=caption;
   }
   function bikeY(x,line) {
@@ -189,9 +189,9 @@
     }
     markers.setAttribute('d',marks);
     const shift=34*Math.sin(distance/139);
-    const [inkX]=pose(ink,194-shift+7*Math.sin(distance/86),13,'ink');
+    const [blackX]=pose(black,194-shift+7*Math.sin(distance/86),13,'black');
     const [x,y]=pose(red,194+shift,0,'red');
-    showTiming(x,inkX);
+    showTiming(x,blackX);
     roost.setAttribute('d',`M${fmt(x-29)} ${fmt(y-3)}l-10 2m2-7-8-1m4 8-12 1`);
     roost.setAttribute('opacity',ground(distance+x)-y>4?'.25':'1');
   }

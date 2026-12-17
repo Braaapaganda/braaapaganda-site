@@ -35,7 +35,7 @@ class MotoStripTests(unittest.TestCase):
                     self.assertLess(header.index('class="moto-strip"'),
                                     header.index('aria-label="Main navigation"'))
                     self.assertIn('moto-countdown.js?v=3', html)
-                    self.assertIn('moto-race.js?v=6', html)
+                    self.assertIn('moto-race.js?v=7', html)
                     self.assertIn('data-sx-terrain', html)
                     self.assertIn('data-sx-markers', html)
                     self.assertIn('data-sx-round-label', html)

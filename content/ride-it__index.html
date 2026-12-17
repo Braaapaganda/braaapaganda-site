@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ride It | Braaapaganda</title>
-<meta name="description" content="Time your jumps and ride the endless Braaapaganda Supercross rhythm track.">
+<meta name="description" content="Race Black head-to-head on the Braaapaganda Supercross rhythm track.">
 <link rel="canonical" href="https://braaapaganda.com/ride-it/">
 <link rel="stylesheet" href="../assets/site.css?v=paper-red-20261029">
 <link rel="stylesheet" href="../assets/ride-it.css?v=1">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<script src="../assets/ride-it.js?v=1" defer></script>
+<script src="../assets/ride-it.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -17,15 +17,15 @@
 <main id="main" class="ride-page">
   <p class="eyebrow">BRAAAPAGANDA / THE PRACTICE TRACK</p>
   <h1>Ride it.</h1>
-  <p>Hit the jump button near the top of a ramp. Clear the rhythm and land on the downslope. Stay on the ground to skim the whoops.</p>
+  <p>You’re Red. Beat Black to the flag in a 450 m sprint. Jump near the lip and land on the downslope for a burst of speed. Stay on the ground to skim the whoops.</p>
   <section id="ride-game" class="ride-game" aria-label="Ride It game">
-    <div class="ride-hud"><span>Distance <strong id="ride-distance">0 m</strong></span><span>Score <strong id="ride-score">0</strong></span><span>Best <strong id="ride-best">0</strong></span></div>
+    <div class="ride-hud"><span>Distance <strong id="ride-distance">0 m</strong></span><span>Score <strong id="ride-score">0</strong></span><span>Best <strong id="ride-best">0</strong></span><span>Gap <strong id="ride-gap">Side by side</strong></span></div>
     <div id="ride-stage" class="ride-stage" tabindex="0" aria-label="Game track. Press Space to jump or P to pause once riding." aria-describedby="ride-help">
       <canvas id="ride-canvas" width="900" height="320" aria-hidden="true"></canvas>
     </div>
-    <p id="ride-status" class="ride-status" role="status">Ready to ride.</p>
+    <p id="ride-status" class="ride-status" role="status">Ready to race.</p>
     <div class="ride-controls">
-      <button id="ride-start" type="button">Start riding</button>
+      <button id="ride-start" type="button">Start racing</button>
       <button id="ride-jump" type="button" disabled>Jump</button>
       <button id="ride-reset" type="button" disabled>Restart</button>
     </div>
