@@ -1,0 +1,35 @@
+import os
+from pathlib import Path
+from shutil import copytree, copy2
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class MotoStripTests(unittest.TestCase):
+    def test_build_includes_strip_on_every_html_route(self):
+        base = 'https://braaapaganda.github.io/braaapaganda-site/'
+        with TemporaryDirectory() as directory:
+            work = Path(directory)
+            for name in ('content', 'partials'):
+                copytree(ROOT / name, work / name)
+            for name in ('build_site.py', 'sitemap.py'):
+                copy2(ROOT / name, work / name)
+            subprocess.run([sys.executable, 'build_site.py'], cwd=work,
+                           env={**os.environ, 'SITE_BASE': base},
+                           check=True, capture_output=True)
+            pages = list((work / '_site').rglob('*.html'))
+            self.assertGreater(len(pages), 10)
+            for page in pages:
+                with self.subTest(page=page.relative_to(work)):
+                    html = page.read_text(encoding='utf-8')
+                    self.assertEqual(html.count('class="moto-strip"'), 1)
+                    self.assertEqual(html.count('data-a1-start'), 1)
+                    self.assertLess(html.index('</header>'),
+                                    html.index('class="moto-strip"'))
+                    self.assertIn(base + 'assets/sx-margin.css', html)
+                    self.assertIn(base + 'assets/moto-countdown.js', html)
+                    self.assertIn('https://www.youtube.com/@ParadamaMedia?', html)

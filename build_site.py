@@ -3,6 +3,7 @@ from pathlib import Path
 from sitemap import write_sitemap
 import os
 from urllib.parse import urlparse
+from html import escape
 source=Path('content'); output=Path('_site')
 base=os.environ.get('SITE_BASE','https://braaapaganda.github.io/braaapaganda-site/').rstrip('/')+'/'
 parsed=urlparse(base)
@@ -10,6 +11,10 @@ assert parsed.scheme in ('http','https') and not parsed.username and not parsed.
 assert (parsed.netloc, parsed.path) in (('braaapaganda.com','/'), ('braaapaganda.github.io','/braaapaganda-site/'))
 assert not parsed.query and not parsed.fragment
 base=parsed._replace(scheme='https').geturl()
+moto_strip = Path('partials/moto-strip.html').read_text(encoding='utf-8')
+asset_base = escape(base, quote=True)
+moto_assets = (f'<link rel="stylesheet" href="{asset_base}assets/sx-margin.css?v=2"/>'
+               f'<script src="{asset_base}assets/moto-countdown.js?v=1" defer></script>')
 for src in source.iterdir():
     if not src.is_file(): continue
     dest=output/src.name.replace('__','/')
@@ -20,6 +25,11 @@ for src in source.iterdir():
     text=src.read_text(encoding='utf-8')
     if src.name=='404.html':
         text=text.replace('https://braaapaganda.github.io/braaapaganda-site/',base).replace('https://braaapaganda.com/',base)
+    if src.suffix.lower() == '.html':
+        if '</head>' not in text or '</header>' not in text:
+            raise ValueError(f'{src.name}: missing shared page header')
+        text = text.replace('</head>', moto_assets + '</head>', 1)
+        text = text.replace('</header>', '</header>\n' + moto_strip, 1)
     dest.write_text(text,encoding='utf-8')
 print('Built',sum(p.is_file() for p in output.rglob('*')),'public files')
 

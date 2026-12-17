@@ -1,17 +1,35 @@
-/* Homepage-only race illustration; no layout or motion changes on article pages. */
-.hero.sx-hero{position:relative;isolation:isolate}
-.sx-margin{color:var(--ink);pointer-events:none;user-select:none}
-.sx-margin svg{display:block;width:100%;height:auto;overflow:hidden}
-.sx-still{display:none}
-@media(min-width:940px){
-  .hero.sx-hero{padding-right:39%}
-  .sx-margin{position:absolute;right:0;top:50%;transform:translateY(-48%);width:39%;z-index:-1}
+/* Racing strip shared by the public Pages build. */
+.moto-strip{border-bottom:1px solid #d3d4c9;background:#eeebe2;color:var(--ink,#20221f);font:14px/1.35 Arial,sans-serif}
+.moto-strip__inner{max-width:1200px;margin:auto;padding:7px 24px 9px;display:grid;grid-template-columns:minmax(160px,245px) minmax(180px,1fr) auto;align-items:center;gap:10px 22px}
+.moto-strip__art{pointer-events:none;user-select:none}
+.moto-strip__art svg{display:block;width:100%;height:auto}
+.moto-strip .sx-still{display:none}
+.moto-strip__label{font:700 11px/1.35 Consolas,monospace;letter-spacing:.085em;text-transform:uppercase}
+.moto-strip__race,.moto-strip__follow{min-width:0}
+.moto-strip nav.moto-strip__follow{display:block;margin:0}
+@media(max-width:900px){.moto-strip nav.moto-strip__follow{display:flex;gap:3px 12px}}
+.moto-strip__race .moto-strip__label{color:var(--accent,#a51e25)}
+.moto-strip__numbers{display:flex;align-items:baseline;gap:8px;margin:4px 0 2px;flex-wrap:wrap}
+.moto-strip__timer{font:bold 21px/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.moto-strip__pause{background:none;border:0;color:#55584e;text-decoration:underline;font:12px Arial,sans-serif;padding:4px;cursor:pointer}
+.moto-strip__pause:focus-visible{outline:2px solid var(--accent,#a51e25);outline-offset:2px}
+.moto-strip__schedule{color:#4f524a;font-size:12px}
+.moto-strip__links{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;margin-top:5px}
+.moto-strip__links a{white-space:nowrap;font-weight:bold;font-size:13px;padding:5px 0}
+.moto-strip__links .moto-strip__subscribe{background:#a61923;color:#fff;text-decoration:none;padding:7px 10px}
+.moto-strip__subscribe:hover{text-decoration:underline}
+@media(max-width:900px){
+  .moto-strip__inner{grid-template-columns:minmax(0,1fr) minmax(130px,1fr);gap:4px 12px;padding:8px 18px}
+  .moto-strip__art{max-width:235px}
+  .moto-strip__follow{grid-column:1/-1;display:flex;align-items:center;gap:3px 12px;flex-wrap:wrap;border-top:1px solid #d3d4c9;padding-top:4px}
+  .moto-strip__links{margin-top:0}
 }
-@media(max-width:939px){
-  .hero.sx-hero{padding-bottom:25px}
-  .sx-margin{width:min(100%,440px);margin:14px 0 0 auto}
+@media(max-width:420px){
+  .moto-strip__timer{font-size:17px}
+  .moto-strip__numbers{gap:2px 6px}
+  .moto-strip__links{gap:3px 10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .sx-moving{display:none}
-  .sx-still{display:initial}
+  .moto-strip .sx-moving{display:none}
+  .moto-strip .sx-still{display:initial}
 }

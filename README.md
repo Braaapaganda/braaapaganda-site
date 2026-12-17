@@ -25,3 +25,7 @@ The main custom domain is launched and indexable. Ko-fi is a voluntary external 
 Every build generates `_site/sitemap.xml` from canonical URLs in reviewed public HTML. New articles are included automatically. Aliases, noindex pages, error pages, and retired membership/forum transition notices are omitted. Keep `sitemap.py` exclusions current when retiring a page; never add private material to `content/`. Invalid or missing canonical metadata fails the build. `robots.txt` advertises the production sitemap. Dates are intentionally omitted rather than reporting build time as a content update.
 
 Run `python -m unittest discover -s tests` and `python build_site.py` before publishing. Search Console recrawling and indexing happen separately from deployment.
+
+## Sitewide race strip
+
+The builder inserts the shared strip from `partials/moto-strip.html` after the site header. Update the official event link and displayed and machine-readable dates together. Social destinations are maintained in the same partial.
