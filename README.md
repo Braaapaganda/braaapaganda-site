@@ -29,3 +29,5 @@ Run `python -m unittest discover -s tests` and `python build_site.py` before pub
 ## Sitewide race strip
 
 The builder inserts the shared strip from `partials/moto-strip.html` between the existing wordmark and primary navigation in the site masthead. Update the official event link and displayed and machine-readable dates together. Social destinations are maintained in the same partial.
+
+The original side-scrolling track themes in `content/assets__moto-race.js` follow the [official 2027 Supercross schedule](https://www.supercrosslive.com/tickets/) and take visual cues from the [published track maps](https://www.supercrosslive.com/2027-track-maps/). They are stylized, not official track reconstructions. The masthead changes to the next round at the start of Monday Eastern time after each race; Salt Lake City remains after the finale. Update the dated round table if the series calendar changes. The A1 countdown and its own controls are maintained separately.
