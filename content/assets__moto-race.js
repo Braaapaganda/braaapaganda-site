@@ -1,13 +1,15 @@
-/* Render in SVG user coordinates so playback is not tied to SVG's native animation support. */
+/* Side-scrolling terrain and riders; distance increases without a finish or reset. */
 (() => {
   const art = document.querySelector('[data-sx-art]');
   if (!art) return;
   const red = art.querySelector('.sx-rider-red');
   const ink = art.querySelector('.sx-rider-ink');
-  const gate = art.querySelector('[data-sx-gate]');
-  const winner = art.querySelector('[data-sx-winner]');
+  const terrain = art.querySelector('[data-sx-terrain]');
+  const fill = art.querySelector('[data-sx-fill]');
+  const markers = art.querySelector('[data-sx-markers]');
+  const roost = art.querySelector('[data-sx-roost]');
   const button = art.querySelector('[data-sx-toggle]');
-  if (!red || !ink || !gate || !winner || !button) return;
+  if (!red || !ink || !terrain || !fill || !markers || !roost || !button) return;
   const icon = button.querySelector('span');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'braaapaganda-bike-motion';
@@ -16,40 +18,80 @@
     const saved = localStorage.getItem(key);
     if (saved === 'play' || saved === 'pause') choice = saved;
   } catch {}
-  const redFrames = [[48,179,0],[48,179,0],[90,177,-8],[125,143,-38],[177,76,-8],[243,159,28],[273,178,-8],[306,160,1],[352,177,0],[407,180,0],[445,180,0],[445,180,0],[48,179,0],[48,179,0]];
-  const inkFrames = [[44,166,0],[44,166,0],[109,164,-12],[153,115,-20],[194,124,15],[222,149,19],[265,164,-4],[311,156,4],[343,165,0],[385,167,0],[423,167,0],[423,167,0],[44,166,0],[44,166,0]];
-  const times = [0,.085,.17,.27,.37,.48,.57,.66,.76,.84,.90,.945,.965,1];
-  const lerp = (a,b,t) => a + (b-a)*t;
-  const clamp = t => Math.min(1, Math.max(0,t));
-  let phase = 0, last = null, frame = 0, running = false;
 
-  function render(t) {
-    let i = 0;
-    while (i < times.length - 2 && t >= times[i+1]) i++;
-    const f = (t-times[i])/(times[i+1]-times[i]);
-    const alpha = t < .9 ? 1 : t < .94 ? 1-clamp((t-.9)/.04) : t < .965 ? 0 : clamp((t-.965)/.035);
-    for (const [el, points] of [[red,redFrames],[ink,inkFrames]]) {
-      const [x,y,angle] = points[i].map((v,j) => lerp(v,points[i+1][j],f).toFixed(2));
-      el.setAttribute('transform',`translate(${x} ${y}) rotate(${angle})`);
-      el.setAttribute('opacity',alpha.toFixed(2));
+  // Each section has a different rhythm. Bumps blend to flat at each section edge.
+  const rhythms = [
+    [[12,106,41],[129,126,48],[267,45,12],[318,51,14]],
+    [[24,149,45],[188,55,13],[248,54,17],[307,59,15]],
+    [[16,76,23],[104,88,30],[210,148,55]],
+    [[14,139,52],[172,109,40],[290,79,22]],
+    [[23,92,27],[127,132,51],[277,43,13],[325,45,14]]
+  ];
+  const width = 400;
+  function section(x) {
+    const n = Math.floor(x/width);
+    const choice = ((n*3 + Math.floor(n/3))%rhythms.length+rhythms.length)%rhythms.length;
+    return {offset:x-n*width,features:rhythms[choice]};
+  }
+  function ground(x) {
+    const {offset,features}=section(x);
+    let y = 178 + 1.4*Math.sin(x/44);
+    for (const [start,span,height] of features) {
+      const phase = (offset-start)/span;
+      if (phase>0 && phase<1) y -= height*Math.sin(Math.PI*phase)**1.55;
     }
-    let tilt = 88*clamp((t-.061)/.024);
-    if (t >= .94) tilt *= 1-clamp((t-.94)/.025);
-    gate.setAttribute('transform',`rotate(${tilt.toFixed(1)} 81 181)`);
-    winner.setAttribute('opacity', t >= .837 && t < .965 ? '1' : '0');
+    return y;
+  }
+  function airborne(x,strength) {
+    const {offset,features}=section(x);
+    let lift=0;
+    for (const [start,span,height] of features) {
+      if (height<25) continue;
+      const phase=(offset-start-.39*span)/(.55*span);
+      if(phase>0 && phase<1) lift=Math.max(lift,strength*height*Math.sin(Math.PI*phase)**1.6);
+    }
+    return lift;
+  }
+  const fmt=n=>n.toFixed(1);
+  let distance = 63, last = null, frame = 0, running = false;
+  function pose(rider,x,depth,strength) {
+    const world=distance+x;
+    const yAt=(v)=>ground(v)-depth-airborne(v,strength);
+    const y=yAt(world);
+    const slope=Math.atan2(yAt(world+10)-yAt(world-10),20)*180/Math.PI;
+    const tilt=Math.max(-30,Math.min(30,slope));
+    rider.setAttribute('transform',`translate(${fmt(x)} ${fmt(y)}) rotate(${fmt(tilt)})`);
+    return [x,y];
+  }
+  function render() {
+    let path='';
+    for(let x=20;x<=460;x+=5) path+=`${x===20?'M':'L'}${x} ${fmt(ground(distance+x))}`;
+    terrain.setAttribute('d',path);
+    fill.setAttribute('d',path+'L460 195H20Z');
+    const offset=(distance*.45)%56;
+    let marks='';
+    for(let x=30-offset;x<460;x+=56) {
+      if(x>=22) marks+=`M${fmt(x)} 54v7`;
+    }
+    markers.setAttribute('d',marks);
+    const shift=34*Math.sin(distance/139);
+    pose(ink,194-shift+7*Math.sin(distance/86),20,.19);
+    const [x,y]=pose(red,194+shift,0,.38);
+    roost.setAttribute('d',`M${fmt(x-29)} ${fmt(y-3)}l-10 2m2-7-8-1m4 8-12 1`);
+    roost.setAttribute('opacity',airborne(distance+x,.38)>4?'.25':'1');
   }
   function tick(now) {
     if (!running) return;
-    if (last !== null) phase = (phase + Math.min(now-last,100)/5800)%1;
+    if (last !== null) distance += Math.min(Math.max(now-last,0),100)*.112;
     last = now;
-    render(phase);
+    render();
     frame = window.requestAnimationFrame(tick);
   }
   function sync() {
     const play = choice === 'play' || (choice === null && !preference.matches);
     if (play && !running) {
       art.classList.add('is-race-active');
-      render(phase);
+      render();
       last = null;
       running = true;
       frame = window.requestAnimationFrame(tick);
