@@ -1,0 +1,17 @@
+/* Homepage-only race illustration; no layout or motion changes on article pages. */
+.hero.sx-hero{position:relative;isolation:isolate}
+.sx-margin{color:var(--ink);pointer-events:none;user-select:none}
+.sx-margin svg{display:block;width:100%;height:auto;overflow:hidden}
+.sx-still{display:none}
+@media(min-width:940px){
+  .hero.sx-hero{padding-right:39%}
+  .sx-margin{position:absolute;right:0;top:50%;transform:translateY(-48%);width:39%;z-index:-1}
+}
+@media(max-width:939px){
+  .hero.sx-hero{padding-bottom:25px}
+  .sx-margin{width:min(100%,440px);margin:14px 0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .sx-moving{display:none}
+  .sx-still{display:initial}
+}
