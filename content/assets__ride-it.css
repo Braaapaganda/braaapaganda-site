@@ -1,0 +1,16 @@
+/* Ride It game, scoped to its own page. */
+.ride-page{max-width:990px}
+.ride-page h1{margin:0 0 .2em}
+.ride-page>p{max-width:70ch}
+.ride-game{border:1px solid #d3d4c9;padding:clamp(9px,2.4vw,22px);margin:22px 0;background:#eeebe2}
+.ride-hud{display:flex;gap:8px 24px;flex-wrap:wrap;padding:0 0 10px;color:#4f524a;font:700 12px/1.4 Consolas,monospace;text-transform:uppercase}
+.ride-hud strong{color:#20221f;font-variant-numeric:tabular-nums}
+.ride-stage{background:#f4f1e9;border:1px solid #d3d4c9;outline-offset:3px}
+.ride-stage:focus-visible,.ride-controls button:focus-visible{outline:2px solid #a61923;outline-offset:3px}
+.ride-stage canvas{display:block;width:100%;height:auto}
+.ride-status,.ride-help{font:13px/1.4 Arial,sans-serif;color:#4f524a;margin:10px 0}
+.ride-status{min-height:1.4em;font-weight:700}
+.ride-controls{display:flex;flex-wrap:wrap;gap:8px}
+.ride-controls button{min-height:44px;padding:7px 13px;border:1px solid #9d9788;background:#f4f1e9;color:#20221f;font:700 14px Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+.ride-controls button:first-child,.ride-controls button:nth-child(2):not(:disabled){background:#a61923;color:#fff;border-color:#a61923}
+.ride-controls button:disabled{opacity:.55;cursor:default}

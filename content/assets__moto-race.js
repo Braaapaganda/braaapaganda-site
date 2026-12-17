@@ -2,6 +2,7 @@
 (() => {
   const art = document.querySelector('[data-sx-art]');
   if (!art) return;
+  const tower = art.querySelector('[data-sx-tower]');
   const roundLabel = art.querySelector('[data-sx-round-label]');
   const red = art.querySelector('.sx-rider-red');
   const ink = art.querySelector('.sx-rider-ink');
@@ -22,25 +23,8 @@
 
   // Official event order: supercrosslive.com/tickets/
   // Original side profiles inspired by supercrosslive.com/2027-track-maps/ — not course replicas.
-  const rounds = [
-    {"date":"2027-01-09","name":"Anaheim 1","label":"Linked rhythms","pattern":[0,2,5,1],"width":400,"height":1},
-    {"date":"2027-01-16","name":"San Diego","label":"Tight rhythm","pattern":[1,5,4,2],"width":367,"height":1.04},
-    {"date":"2027-01-23","name":"Anaheim 2","label":"Outside rhythm","pattern":[3,0,4,2],"width":425,"height":1},
-    {"date":"2027-01-30","name":"San Antonio","label":"Parallel lanes","pattern":[2,5,1,3],"width":398,"height":1.08},
-    {"date":"2027-02-06","name":"Tampa","label":"Whoops to rhythm","pattern":[5,4,0,1],"width":380,"height":0.94},
-    {"date":"2027-02-13","name":"Glendale","label":"Long-to-short","pattern":[3,1,5,2],"width":435,"height":1.04},
-    {"date":"2027-02-20","name":"Detroit","label":"Whoop lane","pattern":[5,3,5,0],"width":410,"height":1.01},
-    {"date":"2027-02-27","name":"Arlington","label":"Big rhythm","pattern":[0,3,1,4],"width":442,"height":1.1},
-    {"date":"2027-03-06","name":"Daytona","label":"Wide-open rhythm","pattern":[6,3,6,5],"width":525,"height":0.9},
-    {"date":"2027-03-13","name":"Indianapolis","label":"Split lines","pattern":[1,3,5,4],"width":388,"height":1.11},
-    {"date":"2027-03-20","name":"Seattle","label":"Long rhythm","pattern":[2,0,5,3],"width":456,"height":0.94},
-    {"date":"2027-04-03","name":"Foxborough","label":"Outer-lane rhythm","pattern":[4,2,1,5],"width":408,"height":0.97},
-    {"date":"2027-04-10","name":"Baltimore","label":"Rhythm to whoops","pattern":[3,5,0,4],"width":381,"height":1.08},
-    {"date":"2027-04-17","name":"East Rutherford","label":"Staggered rhythms","pattern":[2,4,5,1],"width":421,"height":1.05},
-    {"date":"2027-04-24","name":"Pittsburgh","label":"Long whoop section","pattern":[5,0,6,3],"width":464,"height":0.95},
-    {"date":"2027-05-08","name":"Denver","label":"Main rhythm lane","pattern":[2,3,1,5],"width":394,"height":1.13},
-    {"date":"2027-05-15","name":"Salt Lake City","label":"Finale rhythm","pattern":[3,5,2,0],"width":414,"height":1.06}
-  ];
+  const rounds = window.bpaSupercrossRounds;
+  if (!Array.isArray(rounds) || !rounds.length) return;
   const localDate = new Intl.DateTimeFormat('en-US',{
     timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'
   });
@@ -77,8 +61,10 @@
     {features:[[25,85,31],[124,96,41],[237,114,49],[362,31,11]],
      red:[[53,190,54],[269,329,28]], ink:[[53,314,66]]}
   ];
+  const spacing = 1.18;
+  const roundWidth = () => round.width*spacing;
   function section(x) {
-    const width = round.width;
+    const width = roundWidth();
     const n = Math.floor(x/width);
     const pattern = round.pattern;
     const index = pattern[((n%pattern.length)+pattern.length)%pattern.length];
@@ -94,17 +80,89 @@
     }
     return y;
   }
+  // Skimming uses the crest envelope, not the bottom of each whoop.
+  const whoopRuns = new WeakMap();
+  function runsFor(layout) {
+    if (!whoopRuns.has(layout)) {
+      const runs=[];
+      let group=[];
+      function flush() {
+        if (group.length>=2) {
+          const [first]=group[0], [x,w]=group[group.length-1];
+          runs.push([first,x+w,Math.max(...group.map(t=>t[2]))]);
+        }
+        group=[];
+      }
+      for (const bump of layout.features) {
+        const last=group[group.length-1];
+        if (bump[1]>58 || bump[2]>18) { flush(); continue; }
+        if (last && bump[0]-(last[0]+last[1])>19) flush();
+        group.push(bump);
+      }
+      flush();
+      whoopRuns.set(layout,runs);
+    }
+    return whoopRuns.get(layout);
+  }
+  function smooth(n) {
+    const t=Math.max(0,Math.min(1,n));
+    return t*t*(3-2*t);
+  }
+  function whoopProfile(x) {
+    const {offset,layout}=section(x);
+    for (const [a,b,height] of runsFor(layout)) {
+      if (a < offset && offset < b) {
+        return {
+          weight:smooth((offset-a)/12)*smooth((b-offset)/12),
+          deck:179+1.4*Math.sin(x/44)-height*round.height+1.35*Math.sin(offset/7)
+        };
+      }
+    }
+    return null;
+  }
+  function jumpType(x,line) {
+    const {offset,layout}=section(x);
+    const flight=layout[line].find(([a,b])=>a<offset&&offset<b);
+    if (!flight) return '';
+    const [a,b]=flight;
+    const crests=layout.features.filter(([x,span,h])=>h>18&&x+span/2>a&&x+span/2<b).length;
+    return crests>=3?'TRIPLE':crests===2?'DOUBLE':'';
+  }
+  let leader = '', cue = '', cueEnd = 0, previousJump = '';
+  function showTiming(redX,inkX) {
+    if (!tower) return;
+    // Distance is monotonic, so cue duration follows play/pause without adding timers.
+    const gap=redX-inkX;
+    const redLine=jumpType(distance+redX,'red'), inkLine=jumpType(distance+inkX,'ink');
+    const event=redLine&&inkLine?`${redLine} / ${inkLine}`:redLine?`RED ${redLine}`:inkLine?`INK ${inkLine}`:'';
+    if (event&&event!==previousJump&&distance>cueEnd) {
+      cue=event;
+      cueEnd=distance+126;
+    }
+    previousJump=event;
+    if (Math.abs(gap)>7) {
+      const next=gap>0?'RED':'INK';
+      if (leader&&leader!==next) {
+        cue='PASS FOR THE LEAD';
+        cueEnd=distance+150;
+      }
+      leader=next;
+    }
+    const caption=distance<cueEnd?cue:leader==='INK'?'1 INK · 2 RED':'1 RED · 2 INK';
+    if (tower.textContent!==caption) tower.textContent=caption;
+  }
   function bikeY(x,line) {
     const {start,offset,layout}=section(x);
     const dirt=ground(x);
     for (const [takeoff,landing,arc] of layout[line]) {
       if (offset<=takeoff || offset>=landing) continue;
       const t=(offset-takeoff)/(landing-takeoff);
-      const a=ground(start+takeoff*round.width/400), b=ground(start+landing*round.width/400);
+      const a=ground(start+takeoff*roundWidth()/400), b=ground(start+landing*roundWidth()/400);
       const flight=a+(b-a)*t-4*arc*round.height*t*(1-t);
       return Math.min(dirt,flight);
     }
-    return dirt;
+    const whoops=whoopProfile(x);
+    return whoops ? dirt-Math.max(0,dirt-whoops.deck)*whoops.weight : dirt;
   }
   const fmt=n=>n.toFixed(1);
   let distance = 63, last = null, frame = 0, running = false;
@@ -113,7 +171,9 @@
     const yAt=(v)=>bikeY(v,line)-depth;
     const y=yAt(world);
     const slope=Math.atan2(yAt(world+10)-yAt(world-10),20)*180/Math.PI;
-    const tilt=Math.max(-30,Math.min(30,slope));
+    const whoops=whoopProfile(world);
+    const weight=whoops?.weight||0;
+    const tilt=Math.max(-30,Math.min(30,slope))*(1-weight)-6*weight;
     rider.setAttribute('transform',`translate(${fmt(x)} ${fmt(y)}) rotate(${fmt(tilt)})`);
     return [x,y];
   }
@@ -129,8 +189,9 @@
     }
     markers.setAttribute('d',marks);
     const shift=34*Math.sin(distance/139);
-    pose(ink,194-shift+7*Math.sin(distance/86),13,'ink');
+    const [inkX]=pose(ink,194-shift+7*Math.sin(distance/86),13,'ink');
     const [x,y]=pose(red,194+shift,0,'red');
+    showTiming(x,inkX);
     roost.setAttribute('d',`M${fmt(x-29)} ${fmt(y-3)}l-10 2m2-7-8-1m4 8-12 1`);
     roost.setAttribute('opacity',ground(distance+x)-y>4?'.25':'1');
   }

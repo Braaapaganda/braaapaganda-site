@@ -21,6 +21,7 @@ class MotoStripTests(unittest.TestCase):
             subprocess.run([sys.executable, 'build_site.py'], cwd=work,
                            env={**os.environ, 'SITE_BASE': base},
                            check=True, capture_output=True)
+            self.assertTrue((work / '_site' / 'ride-it' / 'index.html').is_file())
             pages = list((work / '_site').rglob('*.html'))
             self.assertGreater(len(pages), 10)
             for page in pages:
@@ -33,11 +34,14 @@ class MotoStripTests(unittest.TestCase):
                                     header.index('class="moto-strip"'))
                     self.assertLess(header.index('class="moto-strip"'),
                                     header.index('aria-label="Main navigation"'))
-                    self.assertIn('moto-countdown.js?v=2', html)
-                    self.assertIn('moto-race.js?v=5', html)
+                    self.assertIn('moto-countdown.js?v=3', html)
+                    self.assertIn('moto-race.js?v=6', html)
                     self.assertIn('data-sx-terrain', html)
                     self.assertIn('data-sx-markers', html)
                     self.assertIn('data-sx-round-label', html)
+                    self.assertIn(base + 'ride-it/', html)
+                    self.assertIn('data-sx-tower', html)
+                    self.assertIn('sx-calendar.js?v=1', html)
                     self.assertIn('data-sx-toggle', html)
                     self.assertIn(base + 'assets/sx-margin.css', html)
                     self.assertIn(base + 'assets/moto-countdown.js', html)

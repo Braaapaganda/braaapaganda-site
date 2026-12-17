@@ -45,3 +45,10 @@
   .moto-strip__numbers{gap:1px 5px;margin-top:2px}
   .moto-strip__links{gap:3px 9px}
 }
+
+.moto-strip__ride{display:inline-flex;align-items:center;min-height:24px;margin:0;color:#a61923;font:700 12px/1.15 Arial,sans-serif;text-underline-offset:2px;vertical-align:top}
+
+.moto-strip__art-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 5px;margin:-3px 4.6% 0;min-height:24px}
+.moto-strip__tower{display:none;color:#51473e;font:700 10px/1.15 Consolas,monospace;letter-spacing:.01em;white-space:nowrap}
+.moto-strip .is-race-active .moto-strip__tower{display:inline}
+@media(max-width:420px){.moto-strip__tower{font-size:8px}}
