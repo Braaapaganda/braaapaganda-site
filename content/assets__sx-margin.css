@@ -8,7 +8,11 @@
 .moto-strip__race-toggle{position:absolute;right:3px;top:0;min-width:24px;min-height:24px;border:0;background:transparent;color:#55584e;cursor:pointer;font:700 12px/1 Arial,sans-serif}
 .moto-strip__race-toggle:focus-visible{outline:2px solid var(--accent,#a51e25);outline-offset:1px}
 .moto-strip__art svg{display:block;width:100%;height:auto}
-.moto-strip .sx-still{display:none}
+.moto-strip .sx-moving{display:none}
+.moto-strip .is-race-active .sx-moving{display:inline}
+.moto-strip .is-race-active .sx-still{display:none}
+.moto-strip__race-toggle.is-play{padding:2px 5px;border:1px solid #bdb9ad;border-radius:3px;background:#f4f1e9;font-size:11px}
+.moto-strip__race-toggle[hidden]{display:none}
 .moto-strip__label{font:700 11px/1.35 Consolas,monospace;letter-spacing:.085em;text-transform:uppercase}
 .moto-strip__race,.moto-strip__follow{min-width:0}
 .moto-strip nav.moto-strip__follow{display:block;margin:0}
@@ -40,8 +44,4 @@
   .moto-strip__timer{font-size:clamp(15px,4vw,17px)}
   .moto-strip__numbers{gap:1px 5px;margin-top:2px}
   .moto-strip__links{gap:3px 9px}
-}
-@media(prefers-reduced-motion:reduce){
-  .moto-strip .sx-moving,.moto-strip__race-toggle{display:none}
-  .moto-strip .sx-still{display:initial}
 }
