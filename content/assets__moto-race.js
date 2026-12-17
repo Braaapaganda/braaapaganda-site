@@ -19,44 +19,53 @@
     if (saved === 'play' || saved === 'pause') choice = saved;
   } catch {}
 
-  // Each section has a different rhythm. Bumps blend to flat at each section edge.
+  // Take off up one face and land beyond the crest of the second or third mound.
+  // Entries are [takeoff x, landing x, height of the arc above its endpoint chord].
   const rhythms = [
-    [[12,106,41],[129,126,48],[267,45,12],[318,51,14]],
-    [[24,149,45],[188,55,13],[248,54,17],[307,59,15]],
-    [[16,76,23],[104,88,30],[210,148,55]],
-    [[14,139,52],[172,109,40],[290,79,22]],
-    [[23,92,27],[127,132,51],[277,43,13],[325,45,14]]
+    {features:[[18,72,34],[116,74,38],[217,85,46],[314,31,12],[351,32,12]],
+     red:[[44,273,64]], ink:[[44,168,53],[243,284,21]]},
+    {features:[[22,78,33],[117,75,36],[216,81,40],[319,61,27]],
+     red:[[49,171,52],[244,364,47]], ink:[[49,271,60]]},
+    {features:[[11,75,35],[112,78,36],[214,80,43],[306,32,12],[343,36,13]],
+     red:[[39,269,66]], ink:[[39,168,51],[239,277,20]]},
+    {features:[[20,74,37],[115,77,38],[218,75,43],[315,64,28]],
+     red:[[45,274,64]], ink:[[45,168,54],[241,362,50]]},
+    {features:[[13,79,37],[115,76,34],[213,84,42],[313,31,12],[348,32,13]],
+     red:[[40,169,53],[238,280,20]], ink:[[40,273,64]]}
   ];
   const width = 400;
   function section(x) {
     const n = Math.floor(x/width);
-    const choice = ((n*3 + Math.floor(n/3))%rhythms.length+rhythms.length)%rhythms.length;
-    return {offset:x-n*width,features:rhythms[choice]};
+    const index = ((n*3 + Math.floor(n/3))%rhythms.length+rhythms.length)%rhythms.length;
+    const start = n*width;
+    return {start,offset:x-start,layout:rhythms[index]};
   }
   function ground(x) {
-    const {offset,features}=section(x);
+    const {offset,layout}=section(x);
     let y = 178 + 1.4*Math.sin(x/44);
-    for (const [start,span,height] of features) {
+    for (const [start,span,height] of layout.features) {
       const phase = (offset-start)/span;
       if (phase>0 && phase<1) y -= height*Math.sin(Math.PI*phase)**1.55;
     }
     return y;
   }
-  function airborne(x,strength) {
-    const {offset,features}=section(x);
-    let lift=0;
-    for (const [start,span,height] of features) {
-      if (height<25) continue;
-      const phase=(offset-start-.39*span)/(.55*span);
-      if(phase>0 && phase<1) lift=Math.max(lift,strength*height*Math.sin(Math.PI*phase)**1.6);
+  function bikeY(x,line) {
+    const {start,offset,layout}=section(x);
+    const dirt=ground(x);
+    for (const [takeoff,landing,arc] of layout[line]) {
+      if (offset<=takeoff || offset>=landing) continue;
+      const t=(offset-takeoff)/(landing-takeoff);
+      const a=ground(start+takeoff), b=ground(start+landing);
+      const flight=a+(b-a)*t-4*arc*t*(1-t);
+      return Math.min(dirt,flight);
     }
-    return lift;
+    return dirt;
   }
   const fmt=n=>n.toFixed(1);
   let distance = 63, last = null, frame = 0, running = false;
-  function pose(rider,x,depth,strength) {
+  function pose(rider,x,depth,line) {
     const world=distance+x;
-    const yAt=(v)=>ground(v)-depth-airborne(v,strength);
+    const yAt=(v)=>bikeY(v,line)-depth;
     const y=yAt(world);
     const slope=Math.atan2(yAt(world+10)-yAt(world-10),20)*180/Math.PI;
     const tilt=Math.max(-30,Math.min(30,slope));
@@ -75,10 +84,10 @@
     }
     markers.setAttribute('d',marks);
     const shift=34*Math.sin(distance/139);
-    pose(ink,194-shift+7*Math.sin(distance/86),20,.19);
-    const [x,y]=pose(red,194+shift,0,.38);
+    pose(ink,194-shift+7*Math.sin(distance/86),13,'ink');
+    const [x,y]=pose(red,194+shift,0,'red');
     roost.setAttribute('d',`M${fmt(x-29)} ${fmt(y-3)}l-10 2m2-7-8-1m4 8-12 1`);
-    roost.setAttribute('opacity',airborne(distance+x,.38)>4?'.25':'1');
+    roost.setAttribute('opacity',ground(distance+x)-y>4?'.25':'1');
   }
   function tick(now) {
     if (!running) return;
