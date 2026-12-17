@@ -28,8 +28,12 @@ class MotoStripTests(unittest.TestCase):
                     html = page.read_text(encoding='utf-8')
                     self.assertEqual(html.count('class="moto-strip"'), 1)
                     self.assertEqual(html.count('data-a1-start'), 1)
-                    self.assertLess(html.index('</header>'),
-                                    html.index('class="moto-strip"'))
+                    header = html.split('<header class="site-header moto-masthead">', 1)[1].split('</header>', 1)[0]
+                    self.assertLess(header.index('class="brand"'),
+                                    header.index('class="moto-strip"'))
+                    self.assertLess(header.index('class="moto-strip"'),
+                                    header.index('aria-label="Main navigation"'))
+                    self.assertIn('moto-countdown.js?v=2', html)
                     self.assertIn(base + 'assets/sx-margin.css', html)
                     self.assertIn(base + 'assets/moto-countdown.js', html)
                     self.assertIn('https://www.youtube.com/@ParadamaMedia?', html)

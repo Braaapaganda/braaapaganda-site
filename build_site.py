@@ -13,7 +13,7 @@ assert not parsed.query and not parsed.fragment
 base=parsed._replace(scheme='https').geturl()
 moto_strip = Path('partials/moto-strip.html').read_text(encoding='utf-8')
 asset_base = escape(base, quote=True)
-moto_assets = (f'<link rel="stylesheet" href="{asset_base}assets/sx-margin.css?v=2"/>'
+moto_assets = (f'<link rel="stylesheet" href="{asset_base}assets/sx-margin.css?v=3"/>'
                f'<script src="{asset_base}assets/moto-countdown.js?v=2" defer></script>')
 for src in source.iterdir():
     if not src.is_file(): continue
@@ -26,10 +26,15 @@ for src in source.iterdir():
     if src.name=='404.html':
         text=text.replace('https://braaapaganda.github.io/braaapaganda-site/',base).replace('https://braaapaganda.com/',base)
     if src.suffix.lower() == '.html':
-        if '</head>' not in text or '</header>' not in text:
-            raise ValueError(f'{src.name}: missing shared page header')
-        text = text.replace('</head>', moto_assets + '</head>', 1)
-        text = text.replace('</header>', '</header>\n' + moto_strip, 1)
+        header_open = '<header class="site-header">'
+        nav_open = '<nav aria-label="Main navigation"'
+        head, sep, tail = text.partition(header_open)
+        masthead, end, rest = tail.partition('</header>')
+        if not sep or not end or '</head>' not in head or masthead.count(nav_open) != 1:
+            raise ValueError(f'{src.name}: missing shared page header or main navigation')
+        head = head.replace('</head>', moto_assets + '</head>', 1)
+        masthead = masthead.replace(nav_open, '\n' + moto_strip + nav_open, 1)
+        text = head + '<header class="site-header moto-masthead">' + masthead + end + rest
     dest.write_text(text,encoding='utf-8')
 print('Built',sum(p.is_file() for p in output.rglob('*')),'public files')
 

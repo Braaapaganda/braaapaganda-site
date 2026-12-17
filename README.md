@@ -28,4 +28,4 @@ Run `python -m unittest discover -s tests` and `python build_site.py` before pub
 
 ## Sitewide race strip
 
-The builder inserts the shared strip from `partials/moto-strip.html` after the site header. Update the official event link and displayed and machine-readable dates together. Social destinations are maintained in the same partial.
+The builder inserts the shared strip from `partials/moto-strip.html` between the existing wordmark and primary navigation in the site masthead. Update the official event link and displayed and machine-readable dates together. Social destinations are maintained in the same partial.

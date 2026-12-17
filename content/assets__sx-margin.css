@@ -1,33 +1,43 @@
-/* Racing strip shared by the public Pages build. */
-.moto-strip{border-bottom:1px solid #d3d4c9;background:#eeebe2;color:var(--ink,#20221f);font:14px/1.35 Arial,sans-serif}
-.moto-strip__inner{max-width:1200px;margin:auto;padding:7px 24px 9px;display:grid;grid-template-columns:minmax(160px,245px) minmax(180px,1fr) auto;align-items:center;gap:10px 22px}
+/* One masthead on every public page. */
+.site-header.moto-masthead{padding-top:13px;padding-bottom:0}
+.moto-masthead>.brand{display:inline-block;line-height:1.25}
+.moto-masthead>nav[aria-label="Main navigation"]{grid-column:1/-1;border-top:1px solid #d3d4c9;margin:0;padding:10px 0 12px}
+.moto-strip{min-width:0;color:var(--ink,#20221f);font:14px/1.35 Arial,sans-serif}
+.moto-strip__inner{display:grid;grid-template-columns:minmax(105px,180px) minmax(172px,1fr) auto;align-items:center;gap:9px 15px;padding:4px 0 8px}
 .moto-strip__art{pointer-events:none;user-select:none}
 .moto-strip__art svg{display:block;width:100%;height:auto}
 .moto-strip .sx-still{display:none}
 .moto-strip__label{font:700 11px/1.35 Consolas,monospace;letter-spacing:.085em;text-transform:uppercase}
 .moto-strip__race,.moto-strip__follow{min-width:0}
 .moto-strip nav.moto-strip__follow{display:block;margin:0}
-@media(max-width:900px){.moto-strip nav.moto-strip__follow{display:flex;gap:3px 12px}}
 .moto-strip__race .moto-strip__label{color:var(--accent,#a51e25)}
 .moto-strip__numbers{display:flex;align-items:baseline;gap:8px;margin:4px 0 2px;flex-wrap:wrap}
-.moto-strip__timer{font:bold 21px/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.moto-strip__timer{font:bold 18px/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums}
 .moto-strip__pause{background:none;border:0;color:#55584e;text-decoration:underline;font:12px Arial,sans-serif;padding:4px;cursor:pointer}
 .moto-strip__pause:focus-visible{outline:2px solid var(--accent,#a51e25);outline-offset:2px}
 .moto-strip__schedule{color:#4f524a;font-size:12px}
-.moto-strip__links{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;margin-top:5px}
+.moto-strip__links{display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap;margin-top:5px}
 .moto-strip__links a{white-space:nowrap;font-weight:bold;font-size:13px;padding:5px 0}
 .moto-strip__links .moto-strip__subscribe{background:#a61923;color:#fff;text-decoration:none;padding:7px 10px}
 .moto-strip__subscribe:hover{text-decoration:underline}
-@media(max-width:900px){
-  .moto-strip__inner{grid-template-columns:minmax(0,1fr) minmax(130px,1fr);gap:4px 12px;padding:8px 18px}
-  .moto-strip__art{max-width:235px}
-  .moto-strip__follow{grid-column:1/-1;display:flex;align-items:center;gap:3px 12px;flex-wrap:wrap;border-top:1px solid #d3d4c9;padding-top:4px}
+@media(min-width:1100px){
+  .site-header.moto-masthead{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:22px}
+  .moto-masthead>.brand{white-space:nowrap}
+  .moto-strip__inner{margin-left:auto;width:max-content;max-width:100%;grid-template-columns:minmax(105px,175px) minmax(172px,max-content) minmax(0,max-content)}
+}
+@media(max-width:1099px){
+  .moto-masthead>.brand{margin:4px 0 7px}
+}
+@media(max-width:759px){
+  .moto-strip__inner{grid-template-columns:minmax(0,1fr) minmax(132px,1fr);gap:2px 12px}
+  .moto-strip__art{max-width:175px}
+  .moto-strip nav.moto-strip__follow{grid-column:1/-1;display:flex;align-items:center;gap:3px 12px;flex-wrap:wrap}
   .moto-strip__links{margin-top:0}
 }
 @media(max-width:420px){
-  .moto-strip__timer{font-size:17px}
-  .moto-strip__numbers{gap:2px 6px}
-  .moto-strip__links{gap:3px 10px}
+  .moto-strip__timer{font-size:clamp(15px,4vw,17px)}
+  .moto-strip__numbers{gap:1px 5px;margin-top:2px}
+  .moto-strip__links{gap:3px 9px}
 }
 @media(prefers-reduced-motion:reduce){
   .moto-strip .sx-moving{display:none}
