@@ -34,6 +34,9 @@ class MotoStripTests(unittest.TestCase):
                     self.assertLess(header.index('class="moto-strip"'),
                                     header.index('aria-label="Main navigation"'))
                     self.assertIn('moto-countdown.js?v=2', html)
+                    self.assertIn('moto-race.js?v=1', html)
+                    self.assertIn('repeatCount="indefinite"', html)
+                    self.assertIn('data-sx-toggle', html)
                     self.assertIn(base + 'assets/sx-margin.css', html)
                     self.assertIn(base + 'assets/moto-countdown.js', html)
                     self.assertIn('https://www.youtube.com/@ParadamaMedia?', html)
