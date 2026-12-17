@@ -17,14 +17,16 @@
       button.hidden = true;
       return;
     }
-    const minutes = Math.ceil(remaining / 60000);
-    const days = Math.floor(minutes / 1440);
-    const hours = Math.floor(minutes % 1440 / 60);
-    const mins = minutes % 60;
-    timer.textContent = `${days}d ${hours}h ${mins}m`;
-    timer.setAttribute('aria-label', `${days} days, ${hours} hours, ${mins} minutes until Anaheim 1`);
+    const seconds = Math.ceil(remaining / 1000);
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor(seconds % 86400 / 3600);
+    const mins = Math.floor(seconds % 3600 / 60);
+    const secs = seconds % 60;
+    const pad = value => String(value).padStart(2, '0');
+    timer.textContent = `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+    timer.setAttribute('aria-label', `${days} days, ${hours} hours, ${mins} minutes, ${secs} seconds until Anaheim 1`);
     button.hidden = false;
-    next = setTimeout(update, (remaining % 60000 || 60000) + 20);
+    next = setTimeout(update, (remaining % 1000 || 1000) + 20);
   }
   button.addEventListener('click', () => {
     paused = !paused;

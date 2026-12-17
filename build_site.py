@@ -14,7 +14,7 @@ base=parsed._replace(scheme='https').geturl()
 moto_strip = Path('partials/moto-strip.html').read_text(encoding='utf-8')
 asset_base = escape(base, quote=True)
 moto_assets = (f'<link rel="stylesheet" href="{asset_base}assets/sx-margin.css?v=2"/>'
-               f'<script src="{asset_base}assets/moto-countdown.js?v=1" defer></script>')
+               f'<script src="{asset_base}assets/moto-countdown.js?v=2" defer></script>')
 for src in source.iterdir():
     if not src.is_file(): continue
     dest=output/src.name.replace('__','/')
