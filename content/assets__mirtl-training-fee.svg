@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<title>Where did the $6,300 come from?</title>
+<desc>On July 1, 2024, the Lawrences allege that money moved from Jettson Donuts LLC to Eighty Three Holdings LLC to cover another rider's training fee. A Florida report lists both brothers at the receiving company.</desc>
+<defs>
+ <pattern id="flag" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M0 0h21v21H0zm21 21h21v21H21z" fill="#f4f1e9"/></pattern>
+ <pattern id="lines" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V16" stroke="#faf7ed" stroke-width="3"/></pattern>
+ <pattern id="tear" width="22" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h22L11 12Z" fill="#f4f1e9"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="#191b1a"/>
+<path d="M778 0h422v630H500Z" fill="url(#lines)" opacity=".05"/>
+<path d="M0 510 207 316l118 92 93-60 152 93 88-40 141 46 115-83 79 26 207-125v365H0Z" fill="#272927"/>
+<path d="M0 548Q120 573 222 466T416 465T640 506T848 452T1026 470T1200 390V630H0Z" fill="#101211"/>
+<path d="M0 551Q113 573 222 464T416 465T640 506T848 452T1026 470T1200 390" stroke="#494941" stroke-width="4" fill="none"/>
+<rect x="0" width="1200" height="11" fill="#da2b31"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-weight="700">
+<text x="60" y="69" fill="#f4f1e9" font-size="28" letter-spacing="3">BRAAAPAGANDA</text>
+<path d="M354 45h125v29H354z" fill="url(#flag)" opacity=".85"/>
+<text x="1142" y="69" fill="#f4f1e9" text-anchor="end" font-size="25" letter-spacing="2">CIVIL ALLEGATION  /  JULY 1, 2024</text>
+<text x="600" y="191" text-anchor="middle" fill="#f4f1e9" font-size="89" letter-spacing="-3">Who paid the training fee?</text>
+<g transform="translate(60 238)">
+<rect width="467" height="210" fill="#f4f1e9"/><rect y="210" height="14" width="467" fill="url(#tear)"/>
+<text x="24" y="44" fill="#a6171f" font-size="24" letter-spacing="4">SENDING ACCOUNT</text>
+<path d="M24 64H440" stroke="#74746b" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="22" y="118" fill="#20221f" font-size="40">Jettson Donuts</text>
+<text x="22" y="168" fill="#20221f" font-size="40">LLC</text>
+</g>
+<g transform="translate(673 238)">
+<rect width="467" height="210" fill="#f4f1e9"/><rect y="210" height="14" width="467" fill="url(#tear)"/>
+<text x="24" y="44" fill="#a6171f" font-size="24" letter-spacing="4">RECEIVING ACCOUNT</text>
+<path d="M24 64H440" stroke="#74746b" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="22" y="118" fill="#20221f" font-size="40">Eighty Three</text>
+<text x="22" y="168" fill="#20221f" font-size="40">Holdings LLC</text>
+</g>
+<path d="M511 335H618V300L681 354 618 408V373H511Z" fill="#d12630"/>
+<text x="595" y="568" font-size="84" letter-spacing="-2" text-anchor="middle" fill="#fffdf3">$6,300</text>
+<path d="M60 541H390M805 541h335" stroke="#d12630" stroke-width="6"/>
+</g></svg>
