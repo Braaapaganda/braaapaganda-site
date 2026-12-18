@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <title>Levi Kitchen: two plates, two jobs</title>
+  <desc>Illustrated motocross number plates: 47 for Supercross and Pro Motocross, 1 for the 250 SMX Playoffs.</desc>
+  <defs>
+    <pattern id="lines" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M0 0V32" stroke="#f4f1e9" opacity=".07" stroke-width="2"/>
+    </pattern>
+    <pattern id="checkers" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0h20v20H0zM20 20h20v20H20z" fill="#f4f1e9" opacity=".18"/>
+    </pattern>
+  </defs>
+  <path fill="#20221f" d="M0 0h1200v630H0z"/>
+  <path fill="url(#lines)" d="M0 0h1200v630H0z"/>
+  <path fill="#a93221" d="M880 0h320v630H697z"/>
+  <path fill="url(#checkers)" d="M1020 0h180v120h-180z"/>
+  <path fill="#91b46a" d="M50 63h8v34h-8z"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="74" y="91" fill="#f4f1e9" font-weight="700" font-size="29" letter-spacing="4">BRAAAPAGANDA / DAILY</text>
+    <text x="50" y="172" fill="#f4f1e9" font-size="63" font-weight="900" letter-spacing="-2">TWO PLATES. TWO JOBS.</text>
+    <path d="M104 228H546l-24 201-210 62-175-62z" fill="#151714" opacity=".58" transform="translate(7 9)"/>
+    <path d="M104 228H546l-24 201-210 62-175-62z" fill="#f4f1e9" stroke="#91b46a" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M662 228h442l-24 201-210 62-175-62z" fill="#151714" opacity=".58" transform="translate(7 9)"/>
+    <path d="M662 228h442l-24 201-210 62-175-62z" fill="#f4f1e9" stroke="#e0a548" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M126 254h57m283 0h58m160 0h57m283 0h58" stroke="#20221f" stroke-width="5" opacity=".37"/>
+    <text x="322" y="425" text-anchor="middle" fill="#20221f" font-size="205" font-weight="900" font-style="italic" letter-spacing="-10">47</text>
+    <text x="886" y="425" text-anchor="middle" fill="#a93221" font-size="205" font-weight="900" font-style="italic">1</text>
+    <text x="320" y="546" text-anchor="middle" fill="#f4f1e9" font-size="33" font-weight="800">SUPERCROSS + PRO MOTOCROSS</text>
+    <text x="884" y="546" text-anchor="middle" fill="#f4f1e9" font-size="33" font-weight="800">250 SMX PLAYOFFS</text>
+    <path d="M51 576h1098" stroke="#f4f1e9" opacity=".33"/>
+    <text x="52" y="607" fill="#f4f1e9" font-size="21" font-weight="700" letter-spacing="3">LEVI KITCHEN</text>
+    <text x="1147" y="607" text-anchor="end" fill="#f4f1e9" font-size="21" font-weight="700" letter-spacing="3">2027 SEASON</text>
+  </g>
+</svg>
