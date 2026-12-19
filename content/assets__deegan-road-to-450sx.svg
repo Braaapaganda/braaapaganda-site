@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+<title id="title">Haiden Deegan's road to 450 Supercross</title>
+<desc id="description">Third in 2026 Pro Motocross, second in 2026 SMX, then the 2027 Supercross debut.</desc>
+<defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#ffffff" stroke-opacity=".07"/></pattern></defs>
+<path fill="#10151c" d="M0 0h1200v630H0z"/><path fill="url(#grid)" d="M0 0h1200v630H0z"/>
+<path d="M0 529h46l85-54 54 54h185l70-48 61 48h171l55-40 55 40h154l100-58 69 58h95v101H0z" fill="#192b43"/>
+<path d="M0 529h46l85-54 54 54h185l70-48 61 48h171l55-40 55 40h154l100-58 69 58h95" fill="none" stroke="#4989d8" stroke-width="4"/>
+<path fill="#ef554a" d="M65 63h38v8H65z"/>
+<g font-family="system-ui, sans-serif" fill="#f7f5ef">
+<text x="117" y="73" font-size="22" font-weight="800" letter-spacing="3">BRAAAPAGANDA DAILY</text>
+<text x="65" y="167" font-size="62" font-weight="850">DEEGAN’S ROAD TO 450SX</text>
+<text x="68" y="219" font-size="29" fill="#c4d5ed">Three championships. Three different tests.</text>
+<g fill="#21334b" stroke="#547aa6" stroke-width="2"><rect x="66" y="269" width="326" height="192" rx="15"/><rect x="437" y="269" width="326" height="192" rx="15"/><rect x="808" y="269" width="326" height="192" rx="15"/></g>
+<g font-size="22" font-weight="750" fill="#bacfe8"><text x="93" y="315">2026 · PRO MOTOCROSS</text><text x="464" y="315">2026 · SMX PLAYOFFS</text><text x="835" y="315">2027 · SUPERCROSS</text></g>
+<g font-size="53" font-weight="850"><text x="93" y="407">3RD</text><text x="464" y="407">2ND</text><text x="835" y="407">DEBUT</text></g>
+<text x="66" y="589" font-size="20" fill="#dbe8f7">450 CLASS · SOURCE: YAMAHA MOTORSPORTS</text>
+</g></svg>
