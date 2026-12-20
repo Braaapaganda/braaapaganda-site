@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+ <title id="title">The Anaheim sound check</title><desc id="desc">AMA 250SX and 450SX limits: 109 A-weighted decibels pre-race and 110 post-race.</desc>
+ <rect width="1200" height="630" fill="#171619"/><path d="M0 0h1200v17H0z" fill="#c03632"/><path d="M65 540h1070" stroke="#645b5a" stroke-width="2"/>
+ <g font-family="system-ui, sans-serif">
+ <text x="65" y="92" fill="#ff8b85" font-weight="700" font-size="24" letter-spacing="3">BRAAAPAGANDA / TECH INSPECTION</text>
+ <text x="65" y="176" fill="#f6f0e5" font-size="63" font-weight="800">The Anaheim sound check</text>
+ <rect x="65" y="229" width="512" height="274" rx="13" fill="#2a2527" stroke="#7b3b39"/>
+ <rect x="623" y="229" width="512" height="274" rx="13" fill="#2a2527" stroke="#5e5451"/>
+ <text x="101" y="294" fill="#ff8b85" font-weight="700" font-size="28" letter-spacing="3">PRE-RACE MAX</text>
+ <text x="659" y="294" fill="#e8d2ca" font-weight="700" font-size="28" letter-spacing="3">POST-RACE MAX</text>
+ <text x="101" y="431" fill="#f6f0e5" font-weight="850" font-size="112">109</text>
+ <text x="659" y="431" fill="#f6f0e5" font-weight="850" font-size="112">110</text>
+ <text x="321" y="428" fill="#eddbce" font-size="42" font-weight="650">dB(A)</text>
+ <text x="879" y="428" fill="#eddbce" font-size="42" font-weight="650">dB(A)</text>
+ <text x="65" y="588" fill="#e8d2ca" font-size="26">250SX + 450SX   /   AMA two-meter maximum method</text>
+ </g>
+</svg>
