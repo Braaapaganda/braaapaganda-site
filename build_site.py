@@ -39,6 +39,10 @@ for src in source.iterdir():
         masthead = masthead.replace(nav_open, '\n' + moto_strip + nav_open, 1)
         text = head + '<header class="site-header moto-masthead">' + masthead + end + rest
     dest.write_text(text,encoding='utf-8')
+# Keep Google's public ownership proof out of article processing and the sitemap.
+if base == 'https://braaapaganda.com/':
+    for verification_file in Path('verification').glob('google*.html'):
+        (output/verification_file.name).write_bytes(verification_file.read_bytes())
 print('Built',sum(p.is_file() for p in output.rglob('*')),'public files')
 
 print('Sitemap:', write_sitemap(source, output/'sitemap.xml'), 'canonical public URLs')
