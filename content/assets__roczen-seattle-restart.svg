@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+<title id="t">The value of a restart</title><desc id="d">Seattle 2026, Roczen's 21st lap took 55.313 seconds in third place. His 22nd lap took 98.629 seconds and he dropped to ninth. He finished tenth. Difference is 43.316 seconds, including the incident and recovery.</desc>
+<rect width="1200" height="630" fill="#151515"/><rect x="0" y="0" width="1200" height="12" fill="#d6e83a"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#fff"><text x="64" y="67" font-size="20" font-weight="bold" letter-spacing="3">BRAAAPAGANDA / TIMING FILE</text>
+<text x="64" y="139" font-size="55" font-weight="bold">THE VALUE OF A RESTART</text><text x="64" y="181" font-size="25" fill="#dedede">Seattle 450SX • February 14, 2026 • Ken Roczen #94</text>
+<rect x="64" y="222" width="516" height="178" rx="10" fill="#292929"/><rect x="620" y="222" width="516" height="178" rx="10" fill="#292929"/>
+<text x="90" y="266" font-size="23" fill="#d6e83a" font-weight="bold">LAP 21 · THIRD</text><text x="90" y="338" font-size="66" font-weight="bold">55.313 s</text>
+<text x="646" y="266" font-size="23" fill="#f4a1a1" font-weight="bold">LAP 22 · NINTH</text><text x="646" y="338" font-size="66" font-weight="bold">98.629 s</text>
+<line x1="64" y1="443" x2="1136" y2="443" stroke="#555" stroke-width="2"/>
+<text x="64" y="504" font-size="53" font-weight="bold" fill="#d6e83a">+43.316 s</text><text x="658" y="504" font-size="38" font-weight="bold">FINISH: 10TH</text>
+<text x="64" y="550" font-size="24" fill="#ddd">Lap difference includes the incident and recovery, not just starting the bike.</text>
+<text x="64" y="597" font-size="19" fill="#aaa">Source: official SMX Seattle 450 main-event timing • Original graphic, not a photo</text></g></svg>
