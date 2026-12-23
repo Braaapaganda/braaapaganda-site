@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+<title id="title">Star Racing: three training partners, two race classes</title><desc id="desc">Wil Hahn's reported training group: Deegan and Cooper race 450s; Davies races the 250.</desc>
+<rect width="1200" height="630" fill="#111820"/>
+<path d="M0 0H1200V12H0Z" fill="#be3437"/>
+<text x="55" y="61" fill="#e8e9e7" font-family="Arial,sans-serif" font-size="23" font-weight="bold" letter-spacing="3">BRAAAPAGANDA / DAILY</text>
+<text x="55" y="132" fill="#fff" font-family="Arial,sans-serif" font-size="55" font-weight="bold">THREE TRAINING PARTNERS.</text>
+<text x="55" y="193" fill="#fff" font-family="Arial,sans-serif" font-size="55" font-weight="bold">TWO RACE CLASSES.</text>
+<rect x="55" y="230" width="1090" height="79" rx="8" fill="#244d96"/>
+<text x="600" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="34" fill="#fff">WIL HAHN'S TRAINING GROUP</text>
+<path d="M600 309v33M230 342h740M230 342v25M600 342v25M970 342v25" fill="none" stroke="#a6c7ff" stroke-width="4"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="55" y="368" width="350" height="180" rx="8" fill="#243141" stroke="#8ba4d5" stroke-width="2"/>
+<rect x="425" y="368" width="350" height="180" rx="8" fill="#243141" stroke="#8ba4d5" stroke-width="2"/>
+<rect x="795" y="368" width="350" height="180" rx="8" fill="#3b2427" stroke="#dd6a6c" stroke-width="2"/>
+<text x="230" y="411" font-size="22" font-weight="bold" fill="#c3d5f9">HAIDEN DEEGAN</text><text x="230" y="498" font-size="83" font-weight="bold" fill="#fff">450</text><text x="230" y="530" font-size="19" fill="#c3d5f9">YZ450F</text>
+<text x="600" y="411" font-size="22" font-weight="bold" fill="#c3d5f9">JUSTIN COOPER</text><text x="600" y="498" font-size="83" font-weight="bold" fill="#fff">450</text><text x="600" y="530" font-size="19" fill="#c3d5f9">YZ450F</text>
+<text x="970" y="411" font-size="22" font-weight="bold" fill="#ffd6d6">COLE DAVIES</text><text x="970" y="498" font-size="83" font-weight="bold" fill="#fff">250</text><text x="970" y="530" font-size="19" fill="#ffd6d6">YZ250F</text>
+</g>
+<text x="55" y="587" font-family="Arial,sans-serif" font-size="20" fill="#d0d3d7">2027 race roster: Yamaha | Training group: Racer X, Dec. 18–22</text>
+</svg>
