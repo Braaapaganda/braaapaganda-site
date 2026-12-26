@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Triple Crown: one race frame, a short repair window</title><desc id="desc">2026 Houston scheduled 45 minutes between race two ending and race three loading opening. 2027 no ordinary bike swap, damaged frame replacement requires approval.</desc>
+<rect width="1200" height="630" fill="#161b20"/><rect width="1200" height="10" fill="#b92029"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="48" y="54" font-size="20" fill="#f4f1e9" font-weight="700" letter-spacing="2">BRAAAPAGANDA / 2027 RULES</text>
+<text x="48" y="115" font-size="51" font-weight="800" fill="#fff">TRIPLE CROWN: ONE FRAME</text>
+<text x="48" y="155" font-size="24" fill="#c5cad0">The inspected spare is no longer a routine race-to-race option.</text>
+<rect x="48" y="190" width="1104" height="193" rx="12" fill="#242d35"/>
+<text x="72" y="227" font-size="21" fill="#c5cad0" font-weight="700">2026 HOUSTON / PUBLISHED PROGRAM (LOCAL TIME)</text>
+<line x1="200" y1="296" x2="1000" y2="296" stroke="#e3b75d" stroke-width="6"/>
+<circle cx="200" cy="296" r="11" fill="#f2c776"/><circle cx="1000" cy="296" r="11" fill="#f2c776"/>
+<text x="200" y="275" text-anchor="middle" font-size="30" fill="#fff" font-weight="700">7:37 PM</text>
+<text x="200" y="337" text-anchor="middle" font-size="22" fill="#fff">Race 2 ends</text>
+<text x="1000" y="275" text-anchor="middle" font-size="30" fill="#fff" font-weight="700">8:22 PM</text>
+<text x="1000" y="337" text-anchor="middle" font-size="22" fill="#fff">Race 3 loading opens</text>
+<rect x="486" y="264" width="228" height="60" fill="#e3b75d" rx="9"/>
+<text x="600" y="304" text-anchor="middle" font-size="34" font-weight="800" fill="#161b20">45 MIN</text>
+<rect x="48" y="410" width="530" height="145" rx="12" fill="#2f3b31"/><rect x="598" y="410" width="554" height="145" rx="12" fill="#4a292a"/>
+<text x="72" y="448" fill="#b2e28e" font-size="26" font-weight="800">2026</text>
+<text x="72" y="490" fill="#fff" font-size="27">Inspected spare permitted</text>
+<text x="72" y="523" fill="#fff" font-size="22">Between-race switch with notice</text>
+<text x="622" y="448" fill="#ff9b9a" font-size="26" font-weight="800">2027</text>
+<text x="622" y="490" fill="#fff" font-size="27">Same main frame throughout</text>
+<text x="622" y="523" fill="#fff" font-size="22">Damaged frame: prior tech approval</text>
+<text x="48" y="593" fill="#b9c0c6" font-size="18">Sources: AMA 2026 Houston rider briefing and 2026/2027 Supercross rulebooks, §1.8.4.</text>
+<text x="48" y="617" fill="#b9c0c6" font-size="17">Illustrative scheduled interval only; not actual repair time or the 2027 Anaheim event schedule.</text>
+</g></svg>
