@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="title desc">
+<title id="title">Three AEO riders, three routes</title><desc id="desc">Carson Mumford number 25: seventh in 2026 250MX. Benjamin Garib number 100: U.S. pro debut. Leo Tucker number 154: first Supercross night show in 2026.</desc>
+<rect width="720" height="440" fill="#171c20"/><rect width="720" height="9" fill="#c9252c"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#f4f1ea">
+<text x="32" y="48" font-size="22" fill="#c9cdd0">AEO / 250SX WEST / 2027</text>
+<text x="32" y="105" font-size="38">Three riders. Three routes.</text>
+<rect x="32" y="136" width="656" height="80" rx="12" fill="#2d3338"/>
+<text x="52" y="170" font-size="30">Mumford #25</text><text x="52" y="199" font-size="26" fill="#f1c760">7th in 2026 250MX</text>
+<rect x="32" y="227" width="656" height="80" rx="12" fill="#2d3338"/>
+<text x="52" y="261" font-size="30">Garib #100</text><text x="52" y="290" font-size="26" fill="#93b7ff">U.S. pro debut</text>
+<rect x="32" y="318" width="656" height="80" rx="12" fill="#2d3338"/>
+<text x="52" y="352" font-size="30">Tucker #154</text><text x="52" y="381" font-size="26" fill="#b4e390">First SX night show in 2026</text>
+<text x="32" y="427" font-size="22" fill="#c9cdd0">Source: AEO lineup &amp; official results</text>
+</g></svg>
